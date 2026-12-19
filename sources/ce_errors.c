@@ -184,8 +184,8 @@ void check(ce_sett_t *cesd)
   }
   else
   { //debouncing counter is expired
-   //error if U > 4 and RPM > 2500
-   if (d.sens.voltage_raw > ROUND(4.0 / ADC_DISCRETE) && d.sens.rpm > 2500)
+   //error if (Power state is ON) and (U > 4) and (RPM > 2500)
+   if (pwrrelay_get_state() && d.sens.voltage_raw > ROUND(4.0 / ADC_DISCRETE) && d.sens.rpm > 2500)
     ce_set_error(ECUERROR_VOLT_SENSOR_FAIL);
    else
     ce_clear_error(ECUERROR_VOLT_SENSOR_FAIL);
